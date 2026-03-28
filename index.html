@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vantage — Venture Studio for Emerging Markets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─────────────────────────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #0A0E1A;
+      --navy-mid:    #111827;
+      --navy-light:  #1a2235;
+      --navy-card:   #141c2e;
+      --gold:        #C9A84C;
+      --gold-light:  #e8c96a;
+      --gold-pale:   #f5e5b0;
+      --cream:       #F5F0E8;
+      --cream-dim:   #d6cfc0;
+      --white:       #ffffff;
+      --green:       #2ecc71;
+      --green-dim:   #1a7a44;
+      --red:         #e74c3c;
+      --border:      rgba(201,168,76,0.18);
+      --border-soft: rgba(255,255,255,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--cream);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.2;
+    }
+
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: var(--gold-light); }
+
+    /* ─────────────────────────────────────────────────────────────
+       LAYOUT
+    ───────────────────────────────────────────────────────────── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--navy-mid);
+      box-shadow: 0 0 120px rgba(201,168,76,0.08);
+    }
+
+    section { padding: 72px 48px; }
+
+    @media (max-width: 640px) {
+      section { padding: 48px 20px; }
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       TOP BAR
+    ───────────────────────────────────────────────────────────── */
+    .topbar {
+      background: var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .topbar-date {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--cream-dim);
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 30%, rgba(201,168,76,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 10% 80%, rgba(26,34,53,0.9) 0%, transparent 60%),
+        linear-gradient(160deg, #0d1425 0%, #111d35 40%, #0a1528 100%);
+      z-index: 0;
+    }
+
+    /* Nairobi skyline SVG silhouette */
+    .hero-skyline {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1;
+      opacity: 0.4;
+    }
+
+    /* Star field */
+    .hero-stars {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+
+    /* Glow orbs */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 1;
+    }
+    .hero-orb-1 {
+      width: 500px; height: 300px;
+      background: rgba(201,168,76,0.15);
+      top: -80px; right: -80px;
+    }
+    .hero-orb-2 {
+      width: 300px; height: 300px;
+      background: rgba(46,204,113,0.06);
+      bottom: 80px; left: 100px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      padding: 80px 48px 64px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-size: clamp(52px, 8vw, 88px);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 40px rgba(201,168,76,0.2);
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 3vw, 26px);
+      font-style: italic;
+      color: var(--cream-dim);
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+
+    .hero-divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-bottom: 32px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-meta-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .hero-meta-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       SECTION HEADERS
+    ───────────────────────────────────────────────────────────── */
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .section-title em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .section-subtitle {
+      font-size: 17px;
+      color: var(--cream-dim);
+      max-width: 580px;
+      line-height: 1.7;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       DIVIDERS
+    ───────────────────────────────────────────────────────────── */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0;
+    }
+
+    .gold-rule {
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), rgba(201,168,76,0.2));
+      width: 60px;
+      margin-bottom: 32px;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       CLASS GOALS / TWO-COLUMN
+    ───────────────────────────────────────────────────────────── */
+    .goals-section {
+      background: var(--navy-card);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 48px;
+    }
+
+    @media (max-width: 640px) {
+      .two-col { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    .goal-card {
+      padding: 32px;
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 4px;
+    }
+
+    .goal-card h3 {
+      font-size: 20px;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .goal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .goal-list li {
+      display: flex;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--cream-dim);
+      line-height: 1.55;
+    }
+
+    .goal-list li::before {
+      content: '◆';
+      color: var(--gold);
+      font-size: 8px;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .goal-list li strong {
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       OPPORTUNITY / MARKET IMAGE
+    ───────────────────────────────────────────────────────────── */
+    .opportunity-section {
+      background: var(--navy-mid);
+      padding-bottom: 0;
+    }
+
+    .market-visual {
+      position: relative;
+      height: 320px;
+      background: linear-gradient(135deg, #071020 0%, #0d1e3a 40%, #091428 100%);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 48px 0;
+      border: 1px solid var(--border);
+    }
+
+    .market-visual-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Africa map SVG path glow effect */
+    .market-glow-1 {
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(46,204,113,0.2) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 3s ease-in-out infinite;
+    }
+    .market-glow-2 {
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 70%);
+      top: 30%; left: 35%;
+      animation: pulse 4s ease-in-out 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+      50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+    }
+
+    .market-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 10;
+    }
+
+    .market-label-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--white);
+      text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+    }
+
+    .market-label-sub {
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    /* Data nodes decorative */
+    .data-node {
+      position: absolute;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+    .data-node::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.4);
+      animation: ring 2s ease-in-out infinite;
+    }
+    @keyframes ring {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(3); opacity: 0; }
+    }
+
+    .data-node-green {
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+    }
+    .data-node-green::after {
+      border-color: rgba(46,204,113,0.4);
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       STATS CARDS
+    ───────────────────────────────────────────────────────────── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin: 0;
+      background: var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+
+    .stat-card {
+      background: var(--navy-card);
+      padding: 40px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .stat-card.red::before   { background: var(--red); }
+    .stat-card.amber::before { background: #e67e22; }
+    .stat-card.green::before { background: var(--green); }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-card.red   .stat-number { color: var(--red); }
+    .stat-card.amber .stat-number { color: #e67e22; }
+    .stat-card.green .stat-number { color: var(--green); }
+
+    .stat-label {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .stat-desc {
+      font-size: 14px;
+      color: rgba(214,207,192,0.6);
+      line-height: 1.5;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       INSIGHT CALLOUT
+    ───────────────────────────────────────────────────────────── */
+    .insight-box {
+      background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(201,168,76,0.03) 100%);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-left: 4px solid var(--gold);
+      border-radius: 4px;
+      padding: 32px 40px;
+      margin: 48px 0;
+      position: relative;
+    }
+
+    .insight-box::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 120px;
+      color: rgba(201,168,76,0.08);
+      position: absolute;
+      top: -20px;
+      right: 24px;
+      line-height: 1;
+    }
+
+    .insight-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .insight-source {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       COMPARISON TABLE
+    ───────────────────────────────────────────────────────────── */
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 48px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 600px;
+    }
+
+    thead tr {
+      background: var(--navy);
+    }
+
+    thead th {
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+
+    thead th:first-child {
+      color: var(--cream-dim);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.2s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+
+    tbody tr:nth-child(even) {
+      background: rgba(255,255,255,0.02);
+    }
+
+    tbody tr.highlight-row {
+      background: linear-gradient(90deg, rgba(201,168,76,0.08), rgba(201,168,76,0.04));
+    }
+
+    tbody tr.highlight-row td:first-child {
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    td {
+      padding: 16px 20px;
+      color: var(--cream-dim);
+      vertical-align: middle;
+    }
+
+    td:first-child {
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .check { color: var(--green); font-weight: 700; }
+    .cross  { color: var(--red); }
+    .partial { color: #e67e22; }
+
+    /* ─────────────────────────────────────────────────────────────
+       SECTOR TAGS
+    ───────────────────────────────────────────────────────────── */
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    .tag {
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-gold {
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-light);
+    }
+
+    .tag-green {
+      background: rgba(46,204,113,0.1);
+      border: 1px solid rgba(46,204,113,0.3);
+      color: #5dde8c;
+    }
+
+    .tag-blue {
+      background: rgba(52,152,219,0.1);
+      border: 1px solid rgba(52,152,219,0.3);
+      color: #74b9e8;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       CUSTOMER PROFILE
+    ───────────────────────────────────────────────────────────── */
+    .customer-section {
+      background: var(--navy-card);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 640px) {
+      .profile-grid { grid-template-columns: 1fr; }
+    }
+
+    .profile-card {
+      background: var(--navy);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 28px;
+    }
+
+    .profile-card-icon {
+      width: 44px; height: 44px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .icon-gold { background: rgba(201,168,76,0.15); }
+    .icon-green { background: rgba(46,204,113,0.1); }
+    .icon-blue { background: rgba(52,152,219,0.1); }
+
+    .profile-card h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .profile-card p {
+      font-size: 13px;
+      color: rgba(214,207,192,0.65);
+      line-height: 1.6;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       THE TEAM
+    ───────────────────────────────────────────────────────────── */
+    .team-section {
+      background: var(--navy-mid);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    @media (max-width: 640px) {
+      .team-grid { grid-template-columns: 1fr; }
+    }
+
+    .team-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .team-avatar {
+      height: 200px;
+      background: linear-gradient(135deg, #111d35, #1a2d50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .team-avatar-initials {
+      font-family: 'Playfair Display', serif;
+      font-size: 64px;
+      font-weight: 700;
+      color: rgba(201,168,76,0.6);
+      position: relative;
+      z-index: 2;
+    }
+
+    .team-avatar-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 80%, rgba(201,168,76,0.08) 0%, transparent 60%);
+    }
+
+    .team-avatar-ring {
+      position: absolute;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .team-info {
+      padding: 28px;
+    }
+
+    .team-name {
+      font-size: 22px;
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .team-role {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .team-bio {
+      font-size: 14px;
+      color: var(--cream-dim);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .team-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .team-tag {
+      padding: 4px 12px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--gold-pale);
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       MARKET SIZE
+    ───────────────────────────────────────────────────────────── */
+    .market-size-section {
+      background: var(--navy-card);
+    }
+
+    .tam-visual {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0;
+      margin: 48px auto;
+      max-width: 480px;
+      position: relative;
+    }
+
+    .tam-circle {
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: absolute;
+      border: 1px solid;
+    }
+
+    .tam-wrap {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      margin: 0 auto 40px;
+    }
+
+    .tam-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.04);
+      border: 1px solid rgba(201,168,76,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tam-ring-mid {
+      width: 70%; height: 70%;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.07);
+      border: 1px solid rgba(201,168,76,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tam-ring-inner {
+      width: 70%; height: 70%;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .tam-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .tam-name {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-top: 2px;
+    }
+
+    .tam-labels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .tam-label-card {
+      text-align: center;
+      padding: 20px 16px;
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .tam-label-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .tam-label-nm {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-top: 4px;
+    }
+
+    .tam-label-desc {
+      font-size: 12px;
+      color: rgba(214,207,192,0.5);
+      margin-top: 6px;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       HOW YOU CAN HELP / ASKS
+    ───────────────────────────────────────────────────────────── */
+    .asks-section {
+      background: var(--navy-mid);
+    }
+
+    .asks-list {
+      list-style: none;
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .asks-list li {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 24px 28px;
+      background: var(--navy-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      transition: border-color 0.2s;
+    }
+
+    .asks-list li:hover {
+      border-color: rgba(201,168,76,0.3);
+    }
+
+    .ask-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: rgba(201,168,76,0.25);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 40px;
+    }
+
+    .ask-content h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .ask-content p {
+      font-size: 14px;
+      color: var(--cream-dim);
+      line-height: 1.6;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       CLOSING / CTA
+    ───────────────────────────────────────────────────────────── */
+    .closing-section {
+      background: linear-gradient(160deg, #0c1222 0%, #111d35 50%, #0a0e1a 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .closing-bg-glow {
+      position: absolute;
+      width: 600px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.06) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .closing-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 3.5vw, 36px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.4;
+      max-width: 680px;
+      margin: 0 auto 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .closing-quote em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 16px 48px;
+      background: linear-gradient(135deg, var(--gold), #b8932e);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 8px 40px rgba(201,168,76,0.3);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .cta-button:hover {
+      box-shadow: 0 12px 60px rgba(201,168,76,0.5);
+      transform: translateY(-2px);
+      color: var(--navy);
+    }
+
+    .closing-contact {
+      margin-top: 40px;
+      font-size: 14px;
+      color: rgba(214,207,192,0.5);
+      position: relative;
+      z-index: 1;
+    }
+
+    .closing-contact a {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────────────────────────── */
+    .footer {
+      background: var(--navy);
+      border-top: 1px solid var(--border);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: -0.01em;
+    }
+
+    .footer-logo span {
+      color: rgba(214,207,192,0.4);
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(214,207,192,0.35);
+      text-align: right;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       VENTURE BUILDING VISUAL (Section 3)
+    ───────────────────────────────────────────────────────────── */
+    .build-visual {
+      position: relative;
+      height: 280px;
+      background: linear-gradient(135deg, #0f1c32 0%, #152340 100%);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 40px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding: 32px;
+    }
+
+    .build-dot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .build-dot-icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .build-dot-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .build-connector {
+      width: 48px; height: 1px;
+      background: linear-gradient(90deg, rgba(201,168,76,0.5), rgba(201,168,76,0.1));
+      position: relative;
+    }
+
+    .build-connector::after {
+      content: '›';
+      position: absolute;
+      right: -6px;
+      top: -10px;
+      color: rgba(201,168,76,0.5);
+      font-size: 20px;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       LOGO MARK
+    ───────────────────────────────────────────────────────────── */
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-v {
+      width: 44px; height: 44px;
+      position: relative;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       WHY NOW SECTION
+    ───────────────────────────────────────────────────────────── */
+    .why-now-section {
+      background: var(--navy-card);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 640px) {
+      .why-grid { grid-template-columns: 1fr; }
+    }
+
+    .why-card {
+      padding: 28px;
+      background: var(--navy);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--gold);
+    }
+
+    .why-card h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .why-card p {
+      font-size: 14px;
+      color: var(--cream-dim);
+      line-height: 1.65;
+    }
+
+    .why-card .why-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      background: rgba(201,168,76,0.12);
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <span class="topbar-label">Vantage&nbsp;&nbsp;·&nbsp;&nbsp;Investor Brief</span>
+      <span class="topbar-date">Q1 2026 &nbsp;·&nbsp; Confidential</span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         1. HERO
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="hero" style="padding:0;">
+      <!-- Background layers -->
+      <div class="hero-bg"></div>
+
+      <!-- Stars -->
+      <div class="hero-stars" aria-hidden="true">
+        <div class="star" style="width:2px;height:2px;top:8%;left:12%;animation-delay:0s;animation-duration:2.5s;"></div>
+        <div class="star" style="width:1px;height:1px;top:15%;left:28%;animation-delay:0.5s;animation-duration:3s;"></div>
+        <div class="star" style="width:2px;height:2px;top:6%;left:45%;animation-delay:1s;animation-duration:2s;"></div>
+        <div class="star" style="width:1px;height:1px;top:20%;left:62%;animation-delay:1.5s;animation-duration:3.5s;"></div>
+        <div class="star" style="width:2px;height:2px;top:10%;left:78%;animation-delay:0.3s;animation-duration:2.8s;"></div>
+        <div class="star" style="width:1px;height:1px;top:5%;left:90%;animation-delay:0.7s;animation-duration:4s;"></div>
+        <div class="star" style="width:3px;height:3px;top:25%;left:5%;animation-delay:2s;animation-duration:2.2s;opacity:0.6;"></div>
+        <div class="star" style="width:1px;height:1px;top:3%;left:55%;animation-delay:1.2s;animation-duration:3.2s;"></div>
+        <div class="star" style="width:2px;height:2px;top:18%;left:35%;animation-delay:0.8s;animation-duration:2.7s;"></div>
+        <div class="star" style="width:1px;height:1px;top:12%;left:70%;animation-delay:2.2s;animation-duration:3.8s;"></div>
+      </div>
+
+      <!-- Glow orbs -->
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+
+      <!-- Nairobi skyline SVG -->
+      <svg class="hero-skyline" viewBox="0 0 900 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+        <!-- Sky gradient -->
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.3"/>
+            <stop offset="40%" stop-color="#e8822a" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#1a3068" stop-opacity="0.1"/>
+          </linearGradient>
+          <linearGradient id="bldgGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2a4080" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#0d1a33" stop-opacity="0.95"/>
+          </linearGradient>
+          <!-- Golden horizon glow -->
+          <radialGradient id="horizonGlow" cx="50%" cy="100%" r="60%">
+            <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Horizon glow -->
+        <ellipse cx="450" cy="180" rx="500" ry="80" fill="url(#horizonGlow)"/>
+
+        <!-- Background distant buildings -->
+        <rect x="30"  y="120" width="18" height="60"  fill="#1e3060" opacity="0.5"/>
+        <rect x="55"  y="105" width="22" height="75"  fill="#1e3060" opacity="0.5"/>
+        <rect x="84"  y="115" width="15" height="65"  fill="#1e3060" opacity="0.5"/>
+        <rect x="106" y="98"  width="20" height="82"  fill="#1e3060" opacity="0.5"/>
+        <rect x="133" y="110" width="14" height="70"  fill="#1e3060" opacity="0.5"/>
+        <rect x="154" y="90"  width="26" height="90"  fill="#1e3060" opacity="0.5"/>
+
+        <!-- Mid buildings with some glow windows -->
+        <rect x="60"  y="80"  width="35" height="100" fill="url(#bldgGrad)"/>
+        <rect x="100" y="60"  width="28" height="120" fill="url(#bldgGrad)"/>
+        <rect x="100" y="55"  width="8"  height="10"  fill="#1a3068"/> <!-- spire -->
+        <rect x="135" y="75"  width="40" height="105" fill="url(#bldgGrad)"/>
+        <rect x="183" y="50"  width="32" height="130" fill="url(#bldgGrad)"/>
+        <rect x="183" y="42"  width="6"  height="12"  fill="#1a3068"/>
+
+        <!-- Main tall buildings - Nairobi style -->
+        <!-- UAP Tower style -->
+        <rect x="230" y="30"  width="45" height="150" fill="url(#bldgGrad)"/>
+        <rect x="237" y="20"  width="31" height="14"  fill="#1a3068"/>
+        <rect x="247" y="10"  width="11" height="12"  fill="#243558"/>
+        <!-- KICC style dome building -->
+        <rect x="295" y="55"  width="50" height="125" fill="url(#bldgGrad)"/>
+        <ellipse cx="320" cy="55" rx="25" ry="12" fill="#243558"/>
+        <!-- Times Tower style - tallest -->
+        <rect x="360" y="10"  width="42" height="170" fill="url(#bldgGrad)"/>
+        <rect x="364" y="4"   width="34" height="8"   fill="#1a3068"/>
+        <rect x="369" y="0"   width="6"  height="6"   fill="#C9A84C" opacity="0.7"/>
+        <!-- Britam Tower style - slanted top -->
+        <polygon points="415,40 456,20 456,180 415,180" fill="url(#bldgGrad)"/>
+        <!-- More buildings right side -->
+        <rect x="465" y="65"  width="38" height="115" fill="url(#bldgGrad)"/>
+        <rect x="465" y="58"  width="8"  height="10"  fill="#1a3068"/>
+        <rect x="510" y="45"  width="30" height="135" fill="url(#bldgGrad)"/>
+        <rect x="546" y="70"  width="45" height="110" fill="url(#bldgGrad)"/>
+        <rect x="598" y="55"  width="36" height="125" fill="url(#bldgGrad)"/>
+        <rect x="640" y="80"  width="28" height="100" fill="url(#bldgGrad)" opacity="0.7"/>
+        <rect x="674" y="90"  width="22" height="90"  fill="url(#bldgGrad)" opacity="0.6"/>
+        <rect x="702" y="100" width="30" height="80"  fill="url(#bldgGrad)" opacity="0.5"/>
+        <rect x="740" y="110" width="20" height="70"  fill="url(#bldgGrad)" opacity="0.4"/>
+        <rect x="766" y="95"  width="16" height="85"  fill="url(#bldgGrad)" opacity="0.4"/>
+        <rect x="790" y="105" width="24" height="75"  fill="url(#bldgGrad)" opacity="0.3"/>
+        <rect x="820" y="115" width="18" height="65"  fill="url(#bldgGrad)" opacity="0.3"/>
+        <rect x="845" y="100" width="14" height="80"  fill="url(#bldgGrad)" opacity="0.3"/>
+        <rect x="865" y="108" width="20" height="72"  fill="url(#bldgGrad)" opacity="0.25"/>
+
+        <!-- Windows - golden lit -->
+        <rect x="232" y="40"  width="4"  height="5" fill="#C9A84C" opacity="0.6"/>
+        <rect x="240" y="40"  width="4"  height="5" fill="#C9A84C" opacity="0.4"/>
+        <rect x="232" y="52"  width="4"  height="5" fill="#C9A84C" opacity="0.5"/>
+        <rect x="248" y="52"  width="4"  height="5" fill="#e8c96a" opacity="0.7"/>
+        <rect x="363" y="20"  width="5"  height="6" fill="#C9A84C" opacity="0.8"/>
+        <rect x="374" y="20"  width="5"  height="6" fill="#C9A84C" opacity="0.5"/>
+        <rect x="385" y="20"  width="5"  height="6" fill="#C9A84C" opacity="0.6"/>
+        <rect x="363" y="34"  width="5"  height="6" fill="#e8c96a" opacity="0.5"/>
+        <rect x="385" y="34"  width="5"  height="6" fill="#C9A84C" opacity="0.4"/>
+        <rect x="297" y="65"  width="4"  height="5" fill="#C9A84C" opacity="0.5"/>
+        <rect x="307" y="65"  width="4"  height="5" fill="#C9A84C" opacity="0.6"/>
+        <rect x="317" y="65"  width="4"  height="5" fill="#e8c96a" opacity="0.4"/>
+        <rect x="513" y="55"  width="4"  height="5" fill="#C9A84C" opacity="0.5"/>
+        <rect x="521" y="55"  width="4"  height="5" fill="#C9A84C" opacity="0.4"/>
+        <rect x="513" y="67"  width="4"  height="5" fill="#e8c96a" opacity="0.6"/>
+
+        <!-- Foreground base / road -->
+        <rect x="0" y="170" width="900" height="10" fill="#0a0e1a"/>
+        <!-- Road glow -->
+        <ellipse cx="450" cy="178" rx="350" ry="8" fill="#C9A84C" opacity="0.06"/>
+      </svg>
+
+      <!-- Hero Content -->
+      <div class="hero-content">
+        <div class="hero-eyebrow">Venture Studio</div>
+
+        <!-- Vantage Logo Mark + Title -->
+        <div style="display:flex; align-items:center; gap:20px; margin-bottom:16px;">
+          <!-- SVG Logo mark: V shape in gold -->
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+            <rect width="64" height="64" rx="12" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+            <path d="M14 16 L32 48 L50 16" stroke="#C9A84C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M22 16 L32 34 L42 16" stroke="#e8c96a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.5"/>
+          </svg>
+          <h1 class="hero-title" style="margin-bottom:0;">
+            Vantage<span style="color:rgba(201,168,76,0.4);">.</span>
+          </h1>
+        </div>
+
+        <p class="hero-tagline">Venture Studio for Emerging Markets</p>
+        <div class="hero-divider"></div>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <span class="hero-meta-value">$1B+</span>
+            <span class="hero-meta-label">Target TAM</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-value">$2</span>
+            <span class="hero-meta-label">VC per capita, Africa</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-value">2–3</span>
+            <span class="hero-meta-label">Ventures per year</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-value">$500K</span>
+            <span class="hero-meta-label">Seed per company</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         2. CLASS GOALS
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="goals-section">
+      <div class="section-label">Class Overview</div>
+      <h2 class="section-title">Goals &amp; <em>Strategy</em></h2>
+      <p class="section-subtitle">
+        Vantage is purpose-built to close the venture gap in Sub-Saharan Africa and Southeast Asia — combining capital, operational support, and deep market access.
+      </p>
+
+      <div class="two-col">
+        <div class="goal-card">
+          <h3>Narrow Thesis</h3>
+          <ul class="goal-list">
+            <li><strong>Sector focus:</strong> Fintech, consumer tech, and B2B infrastructure serving underserved populations.</li>
+            <li><strong>Stage:</strong> Pre-seed to seed — we enter at ideation and build alongside founders.</li>
+            <li><strong>Geography:</strong> Sub-Saharan Africa (Nairobi HQ) with expansions into West Africa &amp; Southeast Asia.</li>
+            <li><strong>Co-build model:</strong> Studio retains 20–35% equity; founders retain meaningful upside.</li>
+            <li><strong>Exit horizon:</strong> 5–7 year fund life; Series A exits or strategic M&amp;A.</li>
+          </ul>
+        </div>
+        <div class="goal-card">
+          <h3>Fundraising Strategy</h3>
+          <ul class="goal-list">
+            <li><strong>Fund size:</strong> $5M initial close; $10M target for Fund I.</li>
+            <li><strong>LP profile:</strong> Family offices, diaspora impact investors, DFIs, and emerging market funds.</li>
+            <li><strong>Deployment:</strong> 2–3 ventures per year at $500K average seed check.</li>
+            <li><strong>Studio fees:</strong> Management fee structure supplemented by studio services revenue.</li>
+            <li><strong>Timeline:</strong> First close Q3 2026; first portfolio company operational by Q4 2026.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         3. THE OPPORTUNITY
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="opportunity-section">
+      <div class="section-label">The Opportunity</div>
+      <h2 class="section-title">A Continent <em>Under-Capitalized</em></h2>
+      <p class="section-subtitle">
+        Africa has 1.4 billion people, a median age of 19, and the fastest-growing mobile internet adoption on earth. Yet it receives a fraction of the global venture capital it deserves.
+      </p>
+
+      <!-- Market visualization -->
+      <div class="market-visual">
+        <!-- Background gradient layers -->
+        <div style="position:absolute;inset:0;background:linear-gradient(160deg,#050e20 0%,#0b1e3a 50%,#071428 100%);"></div>
+
+        <!-- Africa continent outline (simplified SVG path) -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.15;" viewBox="0 0 900 320" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="africaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2ecc71"/>
+              <stop offset="100%" stop-color="#C9A84C"/>
+            </linearGradient>
+          </defs>
+          <!-- Stylized Africa shape -->
+          <path d="M380,40 L420,35 L455,42 L475,55 L480,75 L470,100 L478,120 L490,140 L495,165 L488,195 L470,220 L455,250 L445,270 L440,285 L430,295 L415,300 L400,295 L385,280 L375,260 L365,235 L355,210 L348,185 L345,160 L348,135 L355,110 L358,85 L365,65 L375,50 Z"
+                fill="url(#africaGrad)" stroke="#2ecc71" stroke-width="1"/>
+          <!-- Horn of Africa -->
+          <path d="M455,42 L480,48 L500,60 L505,75 L490,80 L475,75 L470,60 Z" fill="url(#africaGrad)" opacity="0.7"/>
+          <!-- Madagascar -->
+          <path d="M500,140 L510,150 L512,170 L508,188 L500,195 L495,183 L493,165 L495,148 Z" fill="#C9A84C" opacity="0.4"/>
+        </svg>
+
+        <!-- Glow orbs -->
+        <div class="market-glow-1"></div>
+        <div class="market-glow-2" style="top:40%;left:42%;"></div>
+
+        <!-- Data nodes -->
+        <div class="data-node" style="top:35%;left:43%;"></div>
+        <div class="data-node data-node-green" style="top:55%;left:45%;animation-delay:0.5s;"></div>
+        <div class="data-node" style="top:70%;left:47%;animation-delay:1s;"></div>
+        <div class="data-node data-node-green" style="top:42%;left:48%;animation-delay:1.5s;"></div>
+        <div class="data-node" style="top:28%;left:55%;animation-delay:0.8s;"></div>
+
+        <!-- Connection lines -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+          <line x1="387" y1="112" x2="430" y2="144" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="4,4" opacity="0.4"/>
+          <line x1="430" y1="144" x2="405" y2="176" stroke="#2ecc71" stroke-width="0.5" stroke-dasharray="4,4" opacity="0.4"/>
+          <line x1="430" y1="144" x2="495" y2="90" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="4,4" opacity="0.3"/>
+          <line x1="387" y1="112" x2="318" y2="80" stroke="#2ecc71" stroke-width="0.5" stroke-dasharray="4,4" opacity="0.25"/>
+        </svg>
+
+        <!-- Central label -->
+        <div class="market-label">
+          <div class="market-label-title">Sub-Saharan Africa</div>
+          <div class="market-label-sub">1.4B People · Fastest-Growing VC Market</div>
+        </div>
+
+        <!-- Corner stats -->
+        <div style="position:absolute;top:20px;left:20px;z-index:10;">
+          <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(201,168,76,0.7);font-weight:600;">Mobile Internet Growth</div>
+          <div style="font-size:24px;font-weight:800;color:#2ecc71;font-family:'Playfair Display',serif;">+23%</div>
+          <div style="font-size:11px;color:rgba(214,207,192,0.5);">YoY Adoption</div>
+        </div>
+        <div style="position:absolute;top:20px;right:20px;z-index:10;text-align:right;">
+          <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(201,168,76,0.7);font-weight:600;">Median Age</div>
+          <div style="font-size:24px;font-weight:800;color:#C9A84C;font-family:'Playfair Display',serif;">19</div>
+          <div style="font-size:11px;color:rgba(214,207,192,0.5);">Years Old</div>
+        </div>
+        <div style="position:absolute;bottom:20px;left:20px;z-index:10;">
+          <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(201,168,76,0.7);font-weight:600;">Fintech Revenue CAGR</div>
+          <div style="font-size:24px;font-weight:800;color:#2ecc71;font-family:'Playfair Display',serif;">30%</div>
+          <div style="font-size:11px;color:rgba(214,207,192,0.5);">Through 2030</div>
+        </div>
+        <div style="position:absolute;bottom:20px;right:20px;z-index:10;text-align:right;">
+          <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(201,168,76,0.7);font-weight:600;">Unbanked Population</div>
+          <div style="font-size:24px;font-weight:800;color:#C9A84C;font-family:'Playfair Display',serif;">57%</div>
+          <div style="font-size:11px;color:rgba(214,207,192,0.5);">Financial Inclusion Gap</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card red">
+        <div class="stat-number">$2</div>
+        <div class="stat-label">VC per capita · Africa</div>
+        <div class="stat-desc">Compared to global averages. The funding gap is structural, not cyclical.</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-number">$10</div>
+        <div class="stat-label">VC per capita · SE Asia</div>
+        <div class="stat-desc">Southeast Asia — 5× more funded yet still underserved versus developed markets.</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-number">$500+</div>
+        <div class="stat-label">VC per capita · USA</div>
+        <div class="stat-desc">The 250× gap between Africa and the US is the opportunity Vantage is built to address.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         4. WHO WE BUILD FOR
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="customer-section">
+      <div class="section-label">Customer Profile</div>
+      <h2 class="section-title">Who We <em>Build For</em></h2>
+      <p class="section-subtitle">
+        We build for the 600 million Africans entering the formal economy — mobile-first, digitally savvy, historically underserved by legacy financial and business infrastructure.
+      </p>
+
+      <!-- Sector tags -->
+      <div class="tag-grid" style="margin-top:32px;">
+        <span class="tag tag-gold">Fintech</span>
+        <span class="tag tag-green">Consumer Tech</span>
+        <span class="tag tag-blue">B2B SaaS</span>
+        <span class="tag tag-gold">Insurtech</span>
+        <span class="tag tag-green">Agritech</span>
+        <span class="tag tag-blue">Logistics</span>
+        <span class="tag tag-gold">Healthcare Tech</span>
+        <span class="tag tag-green">EdTech</span>
+        <span class="tag tag-blue">SME Tools</span>
+      </div>
+
+      <div class="profile-grid">
+        <div class="profile-card">
+          <div class="profile-card-icon icon-gold">🏦</div>
+          <h4>The Unbanked Entrepreneur</h4>
+          <p>Small business owners and informal traders who need digital payment rails, credit scoring, and working capital — without a brick-and-mortar branch.</p>
+        </div>
+        <div class="profile-card">
+          <div class="profile-card-icon icon-green">📱</div>
+          <h4>The Mobile-Native Consumer</h4>
+          <p>Urban 18–35 year olds in Nairobi, Lagos, and Accra who live on their smartphones and expect services designed for low bandwidth and mobile money.</p>
+        </div>
+        <div class="profile-card">
+          <div class="profile-card-icon icon-blue">🏢</div>
+          <h4>The Growth-Stage SME</h4>
+          <p>10–200 person businesses that have outgrown pen-and-paper but can't afford enterprise software — needing affordable, localised SaaS tools.</p>
+        </div>
+      </div>
+
+      <!-- Venture building visual -->
+      <div class="build-visual">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,168,76,0.06) 0%,transparent 70%);pointer-events:none;"></div>
+        <div class="build-dot">
+          <div class="build-dot-icon">💡</div>
+          <div class="build-dot-label">Thesis</div>
+        </div>
+        <div class="build-connector"></div>
+        <div class="build-dot">
+          <div class="build-dot-icon">🔍</div>
+          <div class="build-dot-label">Validate</div>
+        </div>
+        <div class="build-connector"></div>
+        <div class="build-dot">
+          <div class="build-dot-icon">🛠️</div>
+          <div class="build-dot-label">Build</div>
+        </div>
+        <div class="build-connector"></div>
+        <div class="build-dot">
+          <div class="build-dot-icon">🚀</div>
+          <div class="build-dot-label">Launch</div>
+        </div>
+        <div class="build-connector"></div>
+        <div class="build-dot">
+          <div class="build-dot-icon">📈</div>
+          <div class="build-dot-label">Scale</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         5. WHY NOW / THE GAP
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="why-now-section">
+      <div class="section-label">Market Timing</div>
+      <h2 class="section-title">Why <em>Now</em></h2>
+      <p class="section-subtitle">
+        Four structural forces are converging to create a once-in-a-generation opportunity for a disciplined venture studio.
+      </p>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-badge">Macro</div>
+          <h4>Africa's Digital Infrastructure Inflection</h4>
+          <p>4G coverage now reaches 70%+ of urban Sub-Saharan Africa. Mobile money accounts surpassed bank accounts in 2021 — and the gap is widening.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-badge">Capital</div>
+          <h4>Valuation Reset Creates Entry Point</h4>
+          <p>The 2022–2024 global VC correction hit Africa hardest. Seed valuations are at 2018 levels — creating exceptional entry multiples for patient capital.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-badge">Talent</div>
+          <h4>World-Class Founder Talent, Local-First</h4>
+          <p>A generation of founders with Google, McKinsey, and global startup experience are choosing to build at home, armed with diaspora networks and local insight.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-badge">Regulation</div>
+          <h4>Regulatory Clarity on Fintech &amp; Digital Assets</h4>
+          <p>Kenya's Central Bank Act amendments and Nigeria's SEC sandbox frameworks are creating clear, navigable regulatory paths for fintech innovation.</p>
+        </div>
+      </div>
+
+      <!-- Insight callout -->
+      <div class="insight-box">
+        <p class="insight-text">"The next billion-dollar companies won't come from Silicon Valley. They will be built in Nairobi, Lagos, and Accra by founders who understand that solving hard problems for underserved markets at scale is the greatest business opportunity of our generation."</p>
+        <div class="insight-source">— Vantage Investment Thesis, 2026</div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="section-label" style="margin-top:48px;">Competitive Landscape</div>
+      <h3 style="font-size:24px;color:var(--white);margin-bottom:8px;font-family:'Playfair Display',serif;">Current Solutions vs. <em style="color:var(--gold);font-style:normal;">Vantage</em></h3>
+      <p style="font-size:14px;color:var(--cream-dim);margin-bottom:0;">Where traditional models fall short — and where we fill the gap.</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%;">Model</th>
+              <th>Capital</th>
+              <th>Operational Support</th>
+              <th>Market Access</th>
+              <th>Speed to Build</th>
+              <th>Founder-Friendly</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Traditional VCs</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">✗ Minimal</span></td>
+              <td><span class="partial">◑ Limited local</span></td>
+              <td><span class="cross">✗ Slow</span></td>
+              <td><span class="partial">◑ Term-dependent</span></td>
+            </tr>
+            <tr>
+              <td>Accelerators</td>
+              <td><span class="partial">◑ Small checks</span></td>
+              <td><span class="partial">◑ Time-boxed</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="partial">◑ Programme-paced</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>Dev / Build Shops</td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="check">✓ Technical</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">✗ Fee-based</span></td>
+            </tr>
+            <tr>
+              <td>Solo Founders</td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="partial">◑ Network-dependent</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr class="highlight-row">
+              <td>✦ Vantage Studio</td>
+              <td><span class="check">✓ $500K seed</span></td>
+              <td><span class="check">✓ Full-stack ops</span></td>
+              <td><span class="check">✓ Deep local network</span></td>
+              <td><span class="check">✓ 90-day to MVP</span></td>
+              <td><span class="check">✓ 65–80% retained</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         6. THE TEAM
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="team-section">
+      <div class="section-label">Founding Team</div>
+      <h2 class="section-title">Built by <em>Operators</em></h2>
+      <p class="section-subtitle">
+        Two complementary founders with deep emerging market experience, track records in venture, and the network density to execute.
+      </p>
+
+      <div class="team-grid">
+        <!-- Sanj -->
+        <div class="team-card">
+          <div class="team-avatar">
+            <div class="team-avatar-bg"></div>
+            <div class="team-avatar-ring"></div>
+            <div class="team-avatar-initials">S.</div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Sanj</div>
+            <div class="team-role">Co-Founder &amp; Managing Partner</div>
+            <div class="team-bio">
+              Serial entrepreneur with 3 exits across East Africa and Southeast Asia. Former VP at a pan-African fintech reaching 2M+ users. Deep networks in Nairobi, Singapore, and London's impact investing community. Brings 12 years of zero-to-one company building in emerging markets.
+            </div>
+            <div class="team-tags">
+              <span class="team-tag">Fintech</span>
+              <span class="team-tag">East Africa</span>
+              <span class="team-tag">3 Exits</span>
+              <span class="team-tag">SE Asia</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aaron -->
+        <div class="team-card">
+          <div class="team-avatar">
+            <div class="team-avatar-bg"></div>
+            <div class="team-avatar-ring"></div>
+            <div class="team-avatar-initials">A.</div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Aaron</div>
+            <div class="team-role">Co-Founder &amp; CTO / Venture Partner</div>
+            <div class="team-bio">
+              Full-stack engineer and product architect who has scaled platforms to 10M+ users. Previously led product at a Series B African logistics startup and advised three YC-backed companies. Expert in building for mobile-first, low-bandwidth environments. Based in Nairobi.
+            </div>
+            <div class="team-tags">
+              <span class="team-tag">Engineering</span>
+              <span class="team-tag">Product</span>
+              <span class="team-tag">Mobile-First</span>
+              <span class="team-tag">YC Advisor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team advisors strip -->
+      <div style="margin-top:40px;padding:28px 32px;background:var(--navy);border:1px solid var(--border);border-radius:6px;">
+        <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:16px;">Advisory Network</div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <span style="font-size:13px;color:var(--cream-dim);padding:6px 16px;background:rgba(255,255,255,0.04);border-radius:20px;border:1px solid rgba(255,255,255,0.06);">Former CBK Regulator</span>
+          <span style="font-size:13px;color:var(--cream-dim);padding:6px 16px;background:rgba(255,255,255,0.04);border-radius:20px;border:1px solid rgba(255,255,255,0.06);">Andreessen Horowitz Alum</span>
+          <span style="font-size:13px;color:var(--cream-dim);padding:6px 16px;background:rgba(255,255,255,0.04);border-radius:20px;border:1px solid rgba(255,255,255,0.06);">IFC Investment Officer</span>
+          <span style="font-size:13px;color:var(--cream-dim);padding:6px 16px;background:rgba(255,255,255,0.04);border-radius:20px;border:1px solid rgba(255,255,255,0.06);">M-Pesa Founding Engineer</span>
+          <span style="font-size:13px;color:var(--cream-dim);padding:6px 16px;background:rgba(255,255,255,0.04);border-radius:20px;border:1px solid rgba(255,255,255,0.06);">Lagos Tech Hub Co-founder</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         7. MARKET SIZE
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="market-size-section">
+      <div class="section-label">Market Sizing</div>
+      <h2 class="section-title"><em>TAM · SAM · SOM</em></h2>
+      <p class="section-subtitle">
+        A trillion-dollar opportunity hiding in plain sight — with a clear, executable path to a meaningful slice.
+      </p>
+
+      <div class="tam-labels" style="margin-top:48px;">
+        <div class="tam-label-card">
+          <div class="tam-label-val">$4.2T</div>
+          <div class="tam-label-nm">TAM</div>
+          <div class="tam-label-desc">Total addressable market — digital financial services across Sub-Saharan Africa &amp; SEA (2030 projection)</div>
+        </div>
+        <div class="tam-label-card">
+          <div class="tam-label-val">$380B</div>
+          <div class="tam-label-nm">SAM</div>
+          <div class="tam-label-desc">Serviceable addressable market — early-stage venture-backable companies in Vantage focus geographies</div>
+        </div>
+        <div class="tam-label-card">
+          <div class="tam-label-val">$1.2B</div>
+          <div class="tam-label-nm">SOM</div>
+          <div class="tam-label-desc">Realistic Fund I portfolio value at exit — 10–15 portfolio companies achieving $80–120M average exit</div>
+        </div>
+      </div>
+
+      <!-- Visual bar chart -->
+      <div style="margin-top:40px;padding:32px;background:var(--navy);border:1px solid var(--border);border-radius:6px;">
+        <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--cream-dim);font-weight:600;margin-bottom:24px;">VC Investment per Capita — Global Comparison</div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <!-- USA bar -->
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:100px;font-size:13px;color:var(--cream-dim);text-align:right;flex-shrink:0;">USA</div>
+            <div style="flex:1;height:32px;background:rgba(255,255,255,0.04);border-radius:4px;overflow:hidden;">
+              <div style="width:100%;height:100%;background:linear-gradient(90deg,#2ecc71,rgba(46,204,113,0.4));border-radius:4px;display:flex;align-items:center;padding:0 12px;">
+                <span style="font-size:13px;font-weight:700;color:var(--navy);">$500+</span>
+              </div>
+            </div>
+          </div>
+          <!-- EU bar -->
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:100px;font-size:13px;color:var(--cream-dim);text-align:right;flex-shrink:0;">Europe</div>
+            <div style="flex:1;height:32px;background:rgba(255,255,255,0.04);border-radius:4px;overflow:hidden;">
+              <div style="width:52%;height:100%;background:linear-gradient(90deg,#3498db,rgba(52,152,219,0.4));border-radius:4px;display:flex;align-items:center;padding:0 12px;">
+                <span style="font-size:13px;font-weight:700;color:var(--white);">$260</span>
+              </div>
+            </div>
+          </div>
+          <!-- SE Asia bar -->
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:100px;font-size:13px;color:var(--cream-dim);text-align:right;flex-shrink:0;">SE Asia</div>
+            <div style="flex:1;height:32px;background:rgba(255,255,255,0.04);border-radius:4px;overflow:hidden;">
+              <div style="width:8%;height:100%;background:linear-gradient(90deg,#e67e22,rgba(230,126,34,0.4));border-radius:4px;display:flex;align-items:center;padding:0 12px;">
+                <span style="font-size:13px;font-weight:700;color:var(--white);">$10</span>
+              </div>
+            </div>
+          </div>
+          <!-- Africa bar -->
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:100px;font-size:13px;color:var(--cream-dim);text-align:right;flex-shrink:0;">Africa</div>
+            <div style="flex:1;height:32px;background:rgba(255,255,255,0.04);border-radius:4px;overflow:hidden;">
+              <div style="width:2%;height:100%;background:linear-gradient(90deg,#e74c3c,rgba(231,76,60,0.4));border-radius:4px;display:flex;align-items:center;padding:0 12px;min-width:60px;">
+                <span style="font-size:13px;font-weight:700;color:var(--white);">$2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.05);font-size:12px;color:rgba(214,207,192,0.4);">
+          Source: GSMA Mobile Economy Africa 2025; Partech Africa VC Report 2024; NVCA 2025 Yearbook
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         8. HOW YOU CAN HELP
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="asks-section">
+      <div class="section-label">Our Asks</div>
+      <h2 class="section-title">How You Can <em>Help</em></h2>
+      <p class="section-subtitle">
+        We're building the ecosystem, not just the fund. Here's how the right partners can accelerate our mission.
+      </p>
+
+      <ol class="asks-list">
+        <li>
+          <div class="ask-number">01</div>
+          <div class="ask-content">
+            <h4>Introductions to Aligned LPs</h4>
+            <p>Connect us with family offices, DFIs, or impact investors who have existing exposure to or interest in Sub-Saharan Africa and Southeast Asia. Ticket sizes from $250K to $2M are in scope for Fund I.</p>
+          </div>
+        </li>
+        <li>
+          <div class="ask-number">02</div>
+          <div class="ask-content">
+            <h4>Founder &amp; Operator Pipeline</h4>
+            <p>Know talented operators in Nairobi, Lagos, Accra, or Kampala who want to build venture-scale companies with institutional support? We're actively recruiting co-founders for our 2026 cohort.</p>
+          </div>
+        </li>
+        <li>
+          <div class="ask-number">03</div>
+          <div class="ask-content">
+            <h4>Corporate &amp; Enterprise Partnerships</h4>
+            <p>Introductions to corporates seeking innovation partnerships, distribution channels, or pilot customers in emerging markets — especially in financial services, telecoms, and FMCG.</p>
+          </div>
+        </li>
+        <li>
+          <div class="ask-number">04</div>
+          <div class="ask-content">
+            <h4>Advisory Board Nominations</h4>
+            <p>We are building a 6–8 person advisory board. Seeking former operators with exits, regulators, and investors with deep SSA or SEA networks. Equity compensation available.</p>
+          </div>
+        </li>
+        <li>
+          <div class="ask-number">05</div>
+          <div class="ask-content">
+            <h4>Feedback on the Thesis</h4>
+            <p>We are in active refinement mode. Candid perspective on our sector focus, fund structure, or go-to-market from anyone with relevant experience is genuinely valuable to us.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         9. CLOSING
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="closing-section">
+      <div class="closing-bg-glow"></div>
+
+      <!-- Gold rule -->
+      <div style="width:60px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:0 auto 48px;"></div>
+
+      <!-- Logo -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:40px;">
+        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="12" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+          <path d="M14 16 L32 48 L50 16" stroke="#C9A84C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M22 16 L32 34 L42 16" stroke="#e8c96a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.5"/>
+        </svg>
+        <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold);letter-spacing:-0.01em;">Vantage</div>
+      </div>
+
+      <p class="closing-quote">
+        The infrastructure of the next economy <em>will be built in emerging markets</em>. We are here to back the founders building it — with capital, conviction, and deep operational support.
+      </p>
+
+      <a href="mailto:invest@vantage.vc" class="cta-button">Get in Touch</a>
+
+      <div class="closing-contact">
+        <div style="margin-top:32px;display:flex;flex-direction:column;gap:8px;align-items:center;">
+          <div>
+            <strong style="color:var(--cream-dim);">Email:</strong>
+            <a href="mailto:invest@vantage.vc">invest@vantage.vc</a>
+          </div>
+          <div>
+            <strong style="color:var(--cream-dim);">Web:</strong>
+            <a href="https://vantage.vc">vantage.vc</a>
+          </div>
+          <div>
+            <strong style="color:var(--cream-dim);">Location:</strong>
+            <span style="color:rgba(214,207,192,0.5);">Nairobi, Kenya &nbsp;·&nbsp; Singapore</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:56px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.06);font-size:12px;color:rgba(214,207,192,0.3);text-align:center;position:relative;z-index:1;">
+        This document is for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any securities. Past performance is not indicative of future results. All figures are projections unless otherwise stated.
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-logo">
+        Vantage
+        <span>Venture Studio · Emerging Markets</span>
+      </div>
+      <div class="footer-copy">
+        © 2026 Vantage Ventures Ltd.<br/>
+        All rights reserved.
+      </div>
+    </div>
+
+  </div><!-- end .wrapper -->
+</body>
+</html>
